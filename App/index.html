@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YarlInsight 2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Add SweetAlert2 CDN below -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      .hero-gradient {
+        background: linear-gradient(
+          120deg,
+          #184d93 0%,
+          #000000 100%,
+          #f2a01f 50%
+        );
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .transition-all {
+        transition: all 0.3s ease;
+      }
+      .section-divider {
+        height: 100px;
+        background: linear-gradient(to bottom right, transparent 49%, white 50%),
+          linear-gradient(to bottom left, transparent 49%, white 50%);
+        background-size: 50% 100%;
+        background-repeat: no-repeat;
+      }
+      .speaker-card:hover .speaker-overlay {
+        opacity: 1;
+      }
+      /* Custom blue replacements */
+      .text-primary {
+        color: #184d93 !important;
+      }
+      .bg-primary {
+        background-color: #184d93 !important;
+      }
+      .border-primary {
+        border-color: #184d93 !important;
+      }
+      .hover\:bg-primary:hover {
+        background-color: #184d93 !important;
+      }
+      .hover\:text-primary:hover {
+        color: #184d93 !important;
+      }
+      .focus\:ring-primary:focus {
+        box-shadow: 0 0 0 2px #184d93 !important;
+        border-color: #184d93 !important;
+      }
+      .bg-primary-light {
+        background-color: #e3eaf4 !important;
+      }
+      .text-primary-dark {
+        color: #143b6b !important;
+      }
+      .hover\:bg-primary-dark:hover {
+        background-color: #143b6b !important;
+      }
+      .hover\:text-primary-dark:hover {
+        color: #143b6b !important;
+      }
+    </style>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="YarlInsight is a comprehensive two-day summer school dedicated to software engineering, innovation, and networking."
+    />
+    <meta
+      name="keywords"
+      content="YarlInsight, IEEE, University of Jaffna, Software Engineering, Cloud Computing, Summer School, IEEE Student Branch, IEEE Young Professionals"
+    />
+    <meta name="author" content="IEEE Student Branch, University of Jaffna" />
+    <meta property="og:title" content="YarlInsight" />
+    <meta
+      property="og:description"
+      content="YarlInsight is a comprehensive two-day summer school dedicated to software engineering, innovation, and networking."
+    />
+  </head>
+  <body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+      <div class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <img
+              src="/App/images/logo png.png"
+              alt="YarlInsight Logo"
+              class="w-32 sm:w-44"
+            />
+            <!-- <span class="text-xl font-bold text-blue-600">YarlInsight</span> -->
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="text-primary font-medium">Home</a>
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-primary transition-all"
+              >About</a
+            >
+            <a
+              href="gallery.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Gallery</a
+            >
+            <a
+              href="committee.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Committee</a
+            >
+            <a
+              href="#schedule"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Schedule</a
+            >
+            <a
+              href="#faq"
+              class="text-gray-600 hover:text-primary transition-all"
+              >FAQ</a
+            >
+            <a
+              href="register.html"
+              class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-all"
+              >Register Now</a
+            >
+          </div>
+          <button class="md:hidden focus:outline-none">
+            <i class="fas fa-bars text-gray-600 text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="md:hidden fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-20 flex flex-col items-center justify-center space-y-8 text-xl font-medium text-primary transition-all duration-300 opacity-0 pointer-events-none"
+      >
+        <button
+          id="close-mobile-menu"
+          class="absolute top-6 right-6 text-gray-600 text-3xl focus:outline-none"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <a href="#home" class="block">Home</a>
+        <a href="#about" class="block text-gray-600 hover:text-primary"
+          >About</a
+        >
+        <a
+          href="gallery.html"
+          class="block text-gray-600 hover:text-primary"
+          >Gallery</a
+        >
+        <a
+          href="committee.html"
+          class="block text-gray-600 hover:text-primary"
+          >Committee</a
+        >
+        <a href="#schedule" class="block text-gray-600 hover:text-primary"
+          >Schedule</a
+        >
+        <a href="#faq" class="block text-gray-600 hover:text-primary">FAQ</a>
+        <a
+          href="register.html"
+          class="block bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-dark transition-all"
+          >Register Now</a
+        >
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-32 pb-20 text-white">
+      <div
+        class="container mx-auto px-6 flex flex-col md:flex-row items-center"
+      >
+        <div class="md:w-1/2 mb-10 md:mb-0">
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+            Power Up Your Full Stack Journey!
+          </h1>
+          <p class="text-xl mb-8">
+            Join us for a transformative two-day summer school hosted by IEEE
+            Student Branch of the University of Jaffna.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
+          >
+            <a
+              href="register.html"
+              class="border-2 border-white bg-yellow-600 text-white px-6 py-3 rounded-md font-medium hover:bg-yellow-700 transition-all text-center"
+              >Register Now</a
+            >
+            <a
+              href="#about"
+              class="border-2 border-white text-white px-6 py-3 rounded-md font-medium hover:bg-white hover:text-primary transition-all text-center"
+              >Learn More</a
+            >
+          </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            alt="YarlInsight Event"
+            class="rounded-lg shadow-xl w-full max-w-md"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            About YarlInsight
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            A comprehensive two-day summer school dedicated to Fullstack
+            Development with MERN Stack.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center mb-16">
+          <div class="md:w-1/2 mb-10 md:mb-0">
+            <img
+              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+              alt="About YarlInsight"
+              class="rounded-lg shadow-lg w-full"
+            />
+          </div>
+          <div class="md:w-1/2 md:pl-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">
+              Why Attend YarlInsight?
+            </h3>
+            <p class="text-gray-600 mb-6">
+              YarlInsight brings together industry experts, academic leaders,
+              and passionate students for an immersive learning experience in
+              Fullstack Development with MERN Stack.
+            </p>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-chalkboard-teacher text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Expert-Led Sessions
+                  </h4>
+                  <span class="text-gray-700"
+                    >Learn from industry experts in various fields of web
+                    development and cloud computing.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-hands-helping text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Hands-On Learning
+                  </h4>
+                  <span class="text-gray-700"
+                    >Engage in practical workshops to apply what you learn in
+                    real-time projects.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-layer-group text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Comprehensive Coverage
+                  </h4>
+                  <span class="text-gray-700"
+                    >Gain knowledge across a broad spectrum of web development
+                    topics.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-network-wired text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Networking Opportunities
+                  </h4>
+                  <span class="text-gray-700"
+                    >Connect with peers and professionals to expand your
+                    professional network.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-compass text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Career Guidance
+                  </h4>
+                  <span class="text-gray-700"
+                    >Receive expert advice and guidance for advancing your
+                    career in technology.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="bg-primary-light p-2 rounded-full mr-4">
+                  <i class="fas fa-heart text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-1">
+                    Inclusive Environment
+                  </h4>
+                  <span class="text-gray-700"
+                    >YarlInsight welcomes students, undergraduates, and
+                    professionals from across Sri Lanka, creating a vibrant and
+                    inclusive learning environment.</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition-all card-hover"
+          >
+            <div
+              class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-laptop-code text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">
+              Technical Workshops
+            </h3>
+            <p class="text-gray-600 text-center">
+              Practical sessions on modern web development tools and methodologies.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition-all card-hover"
+          >
+            <div
+              class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-lightbulb text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">Innovation Talks</h3>
+            <p class="text-gray-600 text-center">
+              Inspirational sessions on emerging technologies and innovative
+              thinking.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition-all card-hover"
+          >
+            <div
+              class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-users text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">Networking</h3>
+            <p class="text-gray-600 text-center">
+              Connect with industry professionals and like-minded peers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Timeline of Activities
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Follow our event timeline to stay informed about significant dates
+            and deadlines. Ensure you are prepared for every step of
+            YarlInsight.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="relative">
+            <!-- Timeline line -->
+            <div
+              class="absolute left-8 top-0 bottom-0 w-0.5 bg-primary-light hidden md:block"
+            ></div>
+
+            <!-- Timeline items -->
+            <div class="space-y-12">
+              <!-- Timeline Item 1 -->
+              <div class="flex items-start relative">
+                <div
+                  class="bg-primary text-white rounded-full p-4 mr-6 z-0 flex-shrink-0"
+                >
+                  <i class="fas fa-bullhorn text-xl"></i>
+                </div>
+                <div class="flex-1 bg-gray-50 rounded-lg p-6 shadow-md">
+                  <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between mb-4"
+                  >
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">
+                      Call for Participation
+                    </h3>
+                    <span
+                      class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                      >20 Jul, 2024</span
+                    >
+                  </div>
+                  <p class="text-gray-600 mb-4">
+                    We are excited to announce the call for participation for
+                    the YarlInsight event. Submit your applications by 25th
+                    July.
+                  </p>
+                  <a
+                    href="register.html"
+                    class="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-primary-dark transition-all inline-block"
+                  >
+                    Apply Now
+                  </a>
+                </div>
+              </div>
+
+              <!-- Timeline Item 2 -->
+              <div class="flex items-start relative">
+                <div
+                  class="bg-primary text-white rounded-full p-4 mr-6 z-0 flex-shrink-0"
+                >
+                  <i class="fas fa-calendar-times text-xl"></i>
+                </div>
+                <div class="flex-1 bg-gray-50 rounded-lg p-6 shadow-md">
+                  <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between mb-4"
+                  >
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">
+                      Application Deadline
+                    </h3>
+                    <span
+                      class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                      >25 Jul, 2024</span
+                    >
+                  </div>
+                  <p class="text-gray-600">
+                    Last day to submit your applications for the YarlInsight
+                    event.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 3 -->
+              <div class="flex items-start relative">
+                <div
+                  class="bg-primary text-white rounded-full p-4 mr-6 z-0 flex-shrink-0"
+                >
+                  <i class="fas fa-check-circle text-xl"></i>
+                </div>
+                <div class="flex-1 bg-gray-50 rounded-lg p-6 shadow-md">
+                  <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between mb-4"
+                  >
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">
+                      Application Accepted Notification
+                    </h3>
+                    <span
+                      class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                      >30 Jul, 2024</span
+                    >
+                  </div>
+                  <p class="text-gray-600">
+                    We will notify the applicants if their participation is
+                    accepted.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 4 -->
+              <div class="flex items-start relative">
+                <div
+                  class="bg-primary text-white rounded-full p-4 mr-6 z-0 flex-shrink-0"
+                >
+                  <i class="fas fa-credit-card text-xl"></i>
+                </div>
+                <div class="flex-1 bg-gray-50 rounded-lg p-6 shadow-md">
+                  <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between mb-4"
+                  >
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">
+                      Confirm Participation
+                    </h3>
+                    <span
+                      class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                      >2 Aug, 2024</span
+                    >
+                  </div>
+                  <p class="text-gray-600">
+                    Confirm your participation by paying the registration fee to
+                    secure your spot at YarlInsight.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 5 -->
+              <div class="flex items-start relative">
+                <div
+                  class="bg-yellow-600 text-white rounded-full p-4 mr-6 z-0 flex-shrink-0"
+                >
+                  <i class="fas fa-star text-xl"></i>
+                </div>
+                <div
+                  class="flex-1 bg-gradient-to-r from-primary to-primary-dark rounded-lg p-6 shadow-md text-white"
+                >
+                  <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between mb-4"
+                  >
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">
+                      Event Day
+                    </h3>
+                    <span
+                      class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+                      >24 Aug, 2024</span
+                    >
+                  </div>
+                  <p class="text-gray-600">
+                    YarlInsight will cover topics such as Fullstack Development using
+                    MERN stack, version control with GitHub, and mastering AWS.
+                    Join us for an immersive learning experience.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers Section -->
+     <section class="hidden">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Featured Speakers
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Learn from industry leaders and academic experts in Fullstack Development.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Speaker 1 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md transition-all card-hover"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Speaker 1"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="speaker-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-all"
+              >
+                <div class="text-center p-4">
+                  <p class="text-white mb-4">
+                    Senior Software Engineer at Tech Company with 10+ years of
+                    experience in web development.
+                  </p>
+                  <div class="flex justify-center space-x-4">
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-linkedin text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-twitter text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fas fa-globe text-xl"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Dr. John Smith</h3>
+              <p class="text-primary mb-3">Senior Software Engineer</p>
+              <p class="text-gray-600">
+                Topic: Modern Web Development Practices
+              </p>
+            </div>
+          </div>
+
+          <!-- Speaker 2 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md transition-all card-hover"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Speaker 2"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="speaker-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-all"
+              >
+                <div class="text-center p-4">
+                  <p class="text-white mb-4">
+                    AI Researcher specializing in machine learning applications
+                    for healthcare.
+                  </p>
+                  <div class="flex justify-center space-x-4">
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-linkedin text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-twitter text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fas fa-globe text-xl"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Prof. Jane Doe</h3>
+              <p class="text-primary mb-3">AI Researcher</p>
+              <p class="text-gray-600">Topic: Machine Learning in Practice</p>
+            </div>
+          </div>
+
+          <!-- Speaker 3 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md transition-all card-hover"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Speaker 3"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="speaker-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-all"
+              >
+                <div class="text-center p-4">
+                  <p class="text-white mb-4">
+                    CTO of Startup Company with expertise in cloud computing and
+                    DevOps.
+                  </p>
+                  <div class="flex justify-center space-x-4">
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-linkedin text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fab fa-twitter text-xl"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-primary-light"
+                      ><i class="fas fa-globe text-xl"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Michael Johnson</h3>
+              <p class="text-primary mb-3">CTO, Tech Startup</p>
+              <p class="text-gray-600">Topic: Cloud Native Applications</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Speakers Button -->
+        <div class="text-center mt-12">
+          <a
+            href="all-speakers.html"
+            class="text-primary font-medium hover:text-primary-dark transition-all"
+          >
+            View All Speakers <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Schedule Section -->
+    <section id="schedule" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Event Schedule
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Two days of intensive learning and networking.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <!-- Day 1 Schedule -->
+          <div class="mb-12">
+            <h3 class="text-2xl font-bold text-primary mb-6">Day 1</h3>
+            <div class="space-y-6">
+              <!-- Session 1 -->
+              <div class="flex items-start">
+                <div
+                  class="bg-primary-light text-primary-dark rounded-lg p-4 text-center mr-6 min-w-[100px]"
+                >
+                  <div class="font-bold">08:30</div>
+                  <div class="text-sm">AM</div>
+                </div>
+                <div class="flex-1 pt-1">
+                  <h3 class="text-xl font-bold mb-2">
+                    Registration & Breakfast
+                  </h3>
+                  <p class="text-gray-600">
+                    Arrive, check-in, and enjoy some refreshments before we
+                    begin.
+                  </p>
+                </div>
+              </div>
+              <!-- Add more sessions for Day 1 here -->
+            </div>
+          </div>
+
+          <!-- Day 2 Schedule -->
+          <div>
+            <h3 class="text-2xl font-bold text-primary mb-6">Day 2</h3>
+            <div class="space-y-6">
+              <!-- Session 1 -->
+              <div class="flex items-start">
+                <div
+                  class="bg-primary-light text-primary-dark rounded-lg p-4 text-center mr-6 min-w-[100px]"
+                >
+                  <div class="font-bold">09:00</div>
+                  <div class="text-sm">AM</div>
+                </div>
+                <div class="flex-1 pt-1">
+                  <h3 class="text-xl font-bold mb-2">Morning Keynote</h3>
+                  <p class="text-gray-600 mb-2">
+                    "Innovations in AI" by Prof. Jane Doe
+                  </p>
+                  <div class="flex items-center text-sm text-gray-500">
+                    <img
+                      src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=30&q=80"
+                      alt="Speaker"
+                      class="w-6 h-6 rounded-full mr-2"
+                    />
+                    <span>Prof. Jane Doe</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Session 2 -->
+              <div class="flex items-start">
+                <div
+                  class="bg-primary-light text-primary-dark rounded-lg p-4 text-center mr-6 min-w-[100px]"
+                >
+                  <div class="font-bold">10:30</div>
+                  <div class="text-sm">AM</div>
+                </div>
+                <div class="flex-1 pt-1">
+                  <h3 class="text-xl font-bold mb-2">Panel Discussion</h3>
+                  <p class="text-gray-600 mb-2">
+                    "Future Trends in Software Engineering"
+                  </p>
+                  <div class="flex items-center text-sm text-gray-500">
+                    <span
+                      >Panelists: Dr. John Smith, Prof. Jane Doe, Michael
+                      Johnson</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Add more sessions for Day 2 here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          Ready to Join YarlInsight?
+        </h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Don't miss this opportunity to enhance your skills and network with
+          industry professionals.
+        </p>
+        <a
+          href="register.html"
+          class="bg-white text-primary px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-all inline-block"
+          >Register Now</a
+        >
+      </div>
+    </section>
+
+
+    <!-- Registration Fees Section -->
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Registration Fees
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Explore our tailored packages to ensure you get the best experience
+            at YarlInsight, whether you're a local student or coming from afar.
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- IEEE Student Members Package -->
+            <div
+              class="bg-white rounded-lg shadow-lg overflow-hidden border border-primary"
+            >
+              <div class="bg-primary-light p-6 text-center">
+                <h3 class="text-2xl font-bold text-primary mb-2">
+                  IEEE Student Members
+                </h3>
+                <div class="text-4xl font-bold text-primary">LKR 1500</div>
+                <p class="text-gray-600 mt-2">
+                  Exclusive rate for IEEE Student Members.
+                </p>
+              </div>
+              <div class="p-6">
+                <ul class="space-y-3">
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Access to all sessions</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Delegate Pack (T-shirt, Notebook, Pen, Laptop Sticker)</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Lunch & Refreshments</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Certificate of participation</span>
+                  </li>
+                </ul>
+                <div class="mt-8 text-center">
+                  <a
+                    href="register.html"
+                    class="bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary-dark transition-all inline-block"
+                  >
+                    Apply Now
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Other Students Package -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="bg-gray-100 p-6 text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">
+                  Other Students
+                </h3>
+                <div class="text-4xl font-bold text-gray-800">LKR 2000</div>
+                <p class="text-gray-600 mt-2">
+                  Standard rate for students from any University
+                </p>
+              </div>
+              <div class="p-6">
+                <ul class="space-y-3">
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Access to all sessions</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Delegate Pack (T-shirt, Notebook, Pen, Laptop Sticker)</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Lunch & Refreshments</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Certificate of participation</span>
+                  </li>
+                </ul>
+                <div class="mt-8 text-center">
+                  <a
+                    href="register.html"
+                    class="bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary-dark transition-all inline-block"
+                  >
+                    Apply Now
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- In Partnership with Section -->
+    <section class="py-20 bg-gray-50 text-center">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+          In Partnership With
+        </h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+          We collaborate with leading organizations to make YarlInsight
+          possible.
+        </p>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-5xl mx-auto"
+        >
+          <!-- Partner 1 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+                alt="Microsoft"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">Microsoft</h3>
+          </div>
+
+          <!-- Partner 2 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
+                alt="IBM"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">IBM</h3>
+          </div>
+
+          <!-- Partner 3 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+                alt="AWS"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">Amazon Web Services</h3>
+          </div>
+
+          <!-- Partner 4 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
+                alt="Google"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">Google</h3>
+          </div>
+
+          <!-- Partner 5 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/0/08/University_of_Jaffna_logo.png"
+                alt="University of Jaffna"
+                class="max-w-full max-h-24"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">University of Jaffna</h3>
+          </div>
+
+          <!-- Partner 6 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/2/21/IEEE_logo.svg"
+                alt="IEEE"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">IEEE Sri Lanka Section</h3>
+          </div>
+
+          <!-- Partner 7 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/96/Slack_icon_2019.svg"
+                alt="Slack"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">Slack</h3>
+          </div>
+
+          <!-- Partner 8 -->
+          <div
+            class="flex flex-col items-center transition-all hover:-translate-y-2"
+          >
+            <div
+              class="bg-white p-4 rounded-lg shadow-md mb-4 w-40 h-40 flex items-center justify-center"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/e/e1/GitLab_logo.svg"
+                alt="GitLab"
+                class="max-w-full max-h-16"
+              />
+            </div>
+            <h3 class="font-semibold text-gray-800">GitLab</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+     <!-- FAQ Section -->
+     <section id="faq" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Find answers to common questions about YarlInsight.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <button
+                class="w-full flex justify-between items-center p-6 text-left focus:outline-none"
+              >
+                <span class="text-lg font-medium"
+                  >Who can attend YarlInsight?</span
+                >
+                <i
+                  class="fas fa-chevron-down text-primary transition-transform duration-300"
+                ></i>
+              </button>
+              <div class="px-6 pb-6 hidden">
+                <p class="text-gray-600">
+                  YarlInsight is open to undergraduate and graduate students in
+                  computer science, software engineering, and related fields.
+                  Professionals looking to update their skills are also welcome
+                  to attend.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <button
+                class="w-full flex justify-between items-center p-6 text-left focus:outline-none"
+              >
+                <span class="text-lg font-medium"
+                  >What is the cost to attend?</span
+                >
+                <i
+                  class="fas fa-chevron-down text-primary transition-transform duration-300"
+                ></i>
+              </button>
+              <div class="px-6 pb-6 hidden">
+                <p class="text-gray-600">
+                  The registration fee for students is LKR 2,000 and for
+                  professionals is LKR 5,000. This includes all sessions,
+                  materials, meals, and the networking reception.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <button
+                class="w-full flex justify-between items-center p-6 text-left focus:outline-none"
+              >
+                <span class="text-lg font-medium"
+                  >Will I receive a certificate?</span
+                >
+                <i
+                  class="fas fa-chevron-down text-primary transition-transform duration-300"
+                ></i>
+              </button>
+              <div class="px-6 pb-6 hidden">
+                <p class="text-gray-600">
+                  Yes, all participants who attend both days will receive a
+                  certificate of participation from IEEE Student Branch of the
+                  University of Jaffna.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <button
+                class="w-full flex justify-between items-center p-6 text-left focus:outline-none"
+              >
+                <span class="text-lg font-medium"
+                  >What should I bring to the event?</span
+                >
+                <i
+                  class="fas fa-chevron-down text-primary transition-transform duration-300"
+                ></i>
+              </button>
+              <div class="px-6 pb-6 hidden">
+                <p class="text-gray-600">
+                  Please bring your laptop for the hands-on workshops, a
+                  notebook, and any personal items you may need. We'll provide
+                  all other materials.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">YarlInsight</h3>
+            <p class="text-gray-400">
+              A comprehensive two-day summer school dedicated to software
+              engineering, innovation, and networking.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#home"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="gallery.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Gallery</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#schedule"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Schedule</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#faq"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >FAQ</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                <span>University of Jaffna, Sri Lanka</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-envelope mt-1 mr-3"></i>
+                <span>ieeesb@univ.jfn.ac.lk</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                <span>+94 71 087 0119</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a
+                href="https://www.facebook.com/IEEESBUoJ/"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <!-- <a
+                href="https://x.com/IEEESBUOJ"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-400 transition-all"
+              >
+                <i class="fab fa-x"></i>
+              </a> -->
+              <a
+                href="https://www.youtube.com/@ieeestudentbranch-universi6371"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition-all"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a
+                href="https://lk.linkedin.com/company/ieeesbuoj"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary-dark transition-all"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; <span id="current-year"></span> YarlInsight. All rights
+            reserved. Organized by IEEE Student Branch of the University of
+            Jaffna.
+          </p>
+          <!-- Adding designer credit with LinkedIn link -->
+          <p class="mt-2">
+            Designed by Dinusha Kasun
+            <a
+              href="https://www.linkedin.com/in/dinusha-kasun-heenatiyangala/"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://github.com/dkasun2001"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Registration Page -->
+    <form
+      id="registration-page"
+      class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4"
+      autocomplete="off"
+    >
+      <div
+        class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">
+              Register for YarlInsight
+            </h2>
+
+            <button
+              id="close-registration"
+              class="text-gray-500 hover:text-gray-700"
+              type="button"
+            >
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div id="registration-form" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  for="first-name"
+                  class="block text-gray-700 font-medium mb-2"
+                  >First Name</label
+                >
+                <input
+                  type="text"
+                  id="first-name"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  required
+                  name="first-name"
+                />
+              </div>
+              <div>
+                <label
+                  for="last-name"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Last Name</label
+                >
+                <input
+                  type="text"
+                  id="last-name"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  required
+                  name="last-name"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-gray-700 font-medium mb-2"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-gray-700 font-medium mb-2"
+                >Phone Number</label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="institution"
+                class="block text-gray-700 font-medium mb-2"
+                >Institution/Company</label
+              >
+              <input
+                type="text"
+                id="institution"
+                name="institution"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+            <!-- Participant Type -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2"
+                >Participant Type</label
+              >
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="participant-type"
+                    value="student"
+                    class="mr-2"
+                    checked
+                  />
+                  <span>Student (LKR 2,000)</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="participant-type"
+                    value="professional"
+                    class="mr-2"
+                  />
+                  <span>Professional (LKR 5,000)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Upload payment slip  -->
+            <div class="form-group">
+              <label for="paymentSlip">Upload Payment Slip</label>
+              <input
+                type="file"
+                class="form-control-file"
+                id="paymentSlip"
+                name="paymentSlip"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required
+              />
+              <small class="form-text text-muted">
+                Accepted formats: PDF, JPG, JPEG, PNG (Max size: 5MB)
+              </small>
+            </div>
+
+            <div>
+              <label for="dietary" class="block text-gray-700 font-medium mb-2"
+                >Dietary Requirements</label
+              >
+              <select
+                id="dietary"
+                name="dietary"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="none">No special requirements</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gluten-free">Gluten Free</option>
+                <option value="other">Other (please specify)</option>
+              </select>
+            </div>
+
+            <div id="other-dietary-container" class="hidden">
+              <label
+                for="other-dietary"
+                class="block text-gray-700 font-medium mb-2"
+                >Please specify</label
+              >
+              <input
+                type="text"
+                id="other-dietary"
+                name="other-dietary"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+
+            <div>
+              <label
+                for="expectations"
+                class="block text-gray-700 font-medium mb-2"
+                >What do you hope to gain from YarlInsight?</label
+              >
+              <textarea
+                id="expectations"
+                name="expectations"
+                rows="3"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center">
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                class="mr-2"
+                required
+              />
+              <label for="terms" class="text-gray-700"
+                >I agree to the
+                <a href="#" class="text-primary hover:underline"
+                  >terms and conditions</a
+                ></label
+              >
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                class="w-full bg-primary text-white py-3 rounded-md font-medium hover:bg-primary-dark transition-all"
+              >
+                Complete Registration
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbxb_5xUJVRAp31Au9vabsxOnHM6ZDaW7Y-U12zIAGLQ_Au22z1vFl8yxJ2SAo3kF6rHgA/exec";
+      const form = document.forms["registration-page"];
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        function validatePaymentSlip() {
+          const fileInput = document.getElementById("paymentSlip");
+          const file = fileInput.files[0];
+
+          if (file) {
+            // Check file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+              alert("File size must be less than 5MB");
+              fileInput.value = "";
+              return false;
+            }
+
+            // Check file type
+            const validTypes = [
+              "application/pdf",
+              "image/jpeg",
+              "image/jpg",
+              "image/png",
+            ];
+            if (!validTypes.includes(file.type)) {
+              alert("Invalid file type. Please upload PDF, JPG, JPEG or PNG");
+              fileInput.value = "";
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Add this to your form submit event listener
+        document
+          .getElementById("registrationForm")
+          .addEventListener("submit", function (e) {
+            if (!validatePaymentSlip()) {
+              e.preventDefault();
+            }
+          });
+
+        // Show loading indicator
+        Swal.fire({
+          title: "Submitting...",
+          text: "Please wait",
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        // Create FormData object
+        const formData = new FormData(form);
+
+        // Convert FormData to URL encoded string for Apps Script
+        // Make sure field names match exactly with Google Sheet column headers
+        const data = new URLSearchParams();
+
+        // Map form fields to exact column names in Google Sheet
+        data.append("timestamp", new Date().toISOString());
+        data.append("first-name", formData.get("first-name"));
+        data.append("last-name", formData.get("last-name"));
+        data.append("email", formData.get("email"));
+        data.append("phone", formData.get("phone"));
+        data.append("institution", formData.get("institution"));
+        data.append("participant-type", formData.get("participant-type"));
+        data.append("dietary", formData.get("dietary"));
+        data.append("other-dietary", formData.get("other-dietary") || "N/A");
+        data.append("expectations", formData.get("expectations"));
+        data.append("terms", formData.get("terms") ? "Yes" : "No");
+
+        // Send the data
+        fetch(scriptURL, {
+          method: "POST",
+          body: data,
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Network response was not ok");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log("Success:", data);
+            Swal.fire(
+              "Success!",
+              "Your registration has been submitted.",
+              "success"
+            );
+            form.reset();
+            document
+              .getElementById("registration-page")
+              .classList.add("hidden");
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            Swal.fire(
+              "Error!",
+              "There was a problem submitting your registration. Please try again.",
+              "error"
+            );
+          });
+      });
+    </script>
+
+    <script>
+      // FAQ toggle functionality
+      document.querySelectorAll("#faq button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const faqItem = button.parentElement;
+          const content = faqItem.querySelector("div");
+          const icon = button.querySelector("i");
+
+          content.classList.toggle("hidden");
+          icon.classList.toggle("transform");
+          icon.classList.toggle("rotate-180");
+        });
+      });
+
+      // Set current year for copyright
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+      // Dietary requirements toggle
+      document
+        .getElementById("dietary")
+        .addEventListener("change", function () {
+          const otherContainer = document.getElementById(
+            "other-dietary-container"
+          );
+          if (this.value === "other") {
+            otherContainer.classList.remove("hidden");
+          } else {
+            otherContainer.classList.add("hidden");
+          }
+        });
+
+      // Form submission
+      document
+        .getElementById("registration-page")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Reset form
+          document.getElementById("registration-page").reset();
+        });
+
+      // Close registration modal
+      document
+        .getElementById("close-registration")
+        .addEventListener("click", function () {
+          document.getElementById("registration-page").classList.add("hidden");
+        });
+
+      // For demo purposes, open registration modal when clicking Register Now buttons
+      document
+        .querySelectorAll('a[href="my_register.html"]')
+        .forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            document
+              .getElementById("registration-page")
+              .classList.remove("hidden");
+          });
+        });
+
+      // Mobile menu functionality
+      const menuBtn = document.querySelector(
+        ".md\\:hidden.focus\\:outline-none"
+      );
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenuBtn = document.getElementById("close-mobile-menu");
+
+      // Toggle mobile menu when hamburger icon is clicked
+      menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        document.body.classList.add("overflow-hidden");
+      });
+
+      // Close mobile menu when X button is clicked
+      closeMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+        document.body.classList.remove("overflow-hidden");
+      });
+
+      // Close mobile menu when a link is clicked
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("opacity-0", "pointer-events-none");
+          document.body.classList.remove("overflow-hidden");
+        });
+      });
+    </script>
+
+    <!-- Protect Copying -->
+    <script src="js/protection.js"></script>
+  </body>
+</html>

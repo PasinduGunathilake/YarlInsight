@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Committee Members - YarlInsight Software Engineering Summer School
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <style>
+      .hero-gradient {
+        background: linear-gradient(
+          120deg,
+          #184d93 0%,
+          #000000 100%,
+          #f2a01f 50%
+        );
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .transition-all {
+        transition: all 0.3s ease;
+      }
+      /* Custom blue replacements */
+      .text-primary {
+        color: #184d93 !important;
+      }
+      .bg-primary {
+        background-color: #184d93 !important;
+      }
+      .border-primary {
+        border-color: #184d93 !important;
+      }
+      .hover\:bg-primary:hover {
+        background-color: #184d93 !important;
+      }
+      .hover\:text-primary:hover {
+        color: #184d93 !important;
+      }
+      .focus\:ring-primary:focus {
+        box-shadow: 0 0 0 2px #184d93 !important;
+        border-color: #184d93 !important;
+      }
+      .bg-primary-light {
+        background-color: #e3eaf4 !important;
+      }
+      .text-primary-dark {
+        color: #143b6b !important;
+      }
+      .hover\:bg-primary-dark:hover {
+        background-color: #143b6b !important;
+      }
+      .hover\:text-primary-dark:hover {
+        color: #143b6b !important;
+      }
+      .team-member-card:hover .social-links {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .social-links {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+      }
+    </style>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Meet the dedicated committee members behind YarlInsight, the premier software engineering summer school in Sri Lanka."
+    />
+    <meta
+      name="keywords"
+      content="YarlInsight Committee, IEEE, University of Jaffna, Organizing Team, YarlInsight, IEEE Student Branch"
+    />
+    <meta name="author" content="IEEE Student Branch, University of Jaffna" />
+    <meta property="og:title" content="Committee Members - YarlInsight" />
+    <meta
+      property="og:description"
+      content="Meet the dedicated committee members behind YarlInsight, the premier software engineering summer school in Sri Lanka."
+    />
+  </head>
+  <body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+      <div class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <a href="index.html">
+              <img
+                src="/App/images/logo png.png"
+                alt="YarlInsight Logo"
+                class="w-32 sm:w-44"
+              />
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Home</a
+            >
+            <a
+              href="index.html#about"
+              class="text-gray-600 hover:text-primary transition-all"
+              >About</a
+            >
+            <a
+              href="gallery.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Gallery</a
+            >
+            <a href="committee.html" class="text-primary font-medium"
+              >Committee</a
+            >
+            <a
+              href="index.html#schedule"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Schedule</a
+            >
+            <a
+              href="index.html#faq"
+              class="text-gray-600 hover:text-primary transition-all"
+              >FAQ</a
+            >
+            <a
+              href="register.html"
+              class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-all"
+              >Register Now</a
+            >
+          </div>
+          <button class="md:hidden focus:outline-none">
+            <i class="fas fa-bars text-gray-600 text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="md:hidden fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-20 flex flex-col items-center justify-center space-y-8 text-xl font-medium text-primary transition-all duration-300 opacity-0 pointer-events-none"
+      >
+        <button
+          id="close-mobile-menu"
+          class="absolute top-6 right-6 text-gray-600 text-3xl focus:outline-none"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="block text-gray-600 hover:text-primary"
+          >Home</a
+        >
+        <a
+          href="index.html#about"
+          class="block text-gray-600 hover:text-primary"
+          >About</a
+        >
+        <a href="gallery.html" class="block text-gray-600 hover:text-primary"
+          >Gallery</a
+        >
+        <a href="committee.html" class="block text-primary">Committee</a>
+        <a
+          href="index.html#schedule"
+          class="block text-gray-600 hover:text-primary"
+          >Schedule</a
+        >
+        <a href="index.html#faq" class="block text-gray-600 hover:text-primary"
+          >FAQ</a
+        >
+        <a
+          href="register.html"
+          class="block bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-dark transition-all"
+          >Register Now</a
+        >
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero-gradient pt-32 pb-16 text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          Our Committee Members
+        </h1>
+        <p class="text-xl max-w-3xl mx-auto">
+          Meet the dedicated team working behind the scenes to make YarlInsight
+          a success.
+        </p>
+      </div>
+    </section>
+
+    <!-- Web Master -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Web Masters</h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The talented developer behind our digital presence.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Web Master 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Dinusha Kasun"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Dinusha Kasun</h3>
+                    <p class="text-white text-opacity-90">Lead Developer</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-github"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Committee -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            General Committee
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The core team organizing and overseeing all aspects of YarlInsight.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <!-- Committee Member 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Dr. Robert Smith"
+                class="w-full h-56 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Dr. Robert Smith</h3>
+                    <p class="text-white text-opacity-90">Chairperson</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Committee Member 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Prof. Sarah Johnson"
+                class="w-full h-56 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Prof. Sarah Johnson</h3>
+                    <p class="text-white text-opacity-90">Vice Chairperson</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Committee Member 3 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Dr. Lisa Chen"
+                class="w-full h-56 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Dr. Lisa Chen</h3>
+                    <p class="text-white text-opacity-90">Secretary</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Committee Member 4 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="James Wilson"
+                class="w-full h-56 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">James Wilson</h3>
+                    <p class="text-white text-opacity-90">Treasurer</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publicity Team -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Publicity Team</h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The creative minds responsible for promoting YarlInsight.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Publicity Team Member 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1580894732930-0babd100d356?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Emma Taylor"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Emma Taylor</h3>
+                    <p class="text-white text-opacity-90">Publicity Lead</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publicity Team Member 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Michael Davis"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Michael Davis</h3>
+                    <p class="text-white text-opacity-90">
+                      Social Media Manager
+                    </p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-twitter"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publicity Team Member 3 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1573497019236-17f8177b81e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Sophia Lee"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Sophia Lee</h3>
+                    <p class="text-white text-opacity-90">Graphic Designer</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-behance"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logistics Team -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Logistics Team</h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The team ensuring smooth operations and seamless event execution.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Logistics Team Member 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Daniel Robinson"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Daniel Robinson</h3>
+                    <p class="text-white text-opacity-90">
+                      Logistics Coordinator
+                    </p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logistics Team Member 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Olivia Martin"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Olivia Martin</h3>
+                    <p class="text-white text-opacity-90">Venue Manager</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logistics Team Member 3 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="William Thompson"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">William Thompson</h3>
+                    <p class="text-white text-opacity-90">Equipment Manager</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme Team -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Programme Team</h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The team planning and coordinating the technical sessions and
+            workshops.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Programme Team Member 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Dr. Richard Brown"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Dr. Richard Brown</h3>
+                    <p class="text-white text-opacity-90">Programme Chair</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-globe"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Programme Team Member 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Dr. Jennifer Moore"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Dr. Jennifer Moore</h3>
+                    <p class="text-white text-opacity-90">
+                      Content Coordinator
+                    </p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-globe"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Programme Team Member 3 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all card-hover team-member-card"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1556157382-97eda2f9e2bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                alt="Thomas Clark"
+                class="w-full h-64 object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-primary bg-opacity-80 text-white p-4"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="font-bold text-lg">Thomas Clark</h3>
+                    <p class="text-white text-opacity-90">Speakers Liaison</p>
+                  </div>
+                  <div class="social-links flex space-x-3">
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a href="#" class="text-white hover:text-gray-200"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          Ready to Join YarlInsight?
+        </h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Don't miss this opportunity to learn from these amazing experts and
+          connect with the IEEE community.
+        </p>
+        <a
+          href="register.html"
+          class="bg-white text-primary px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-all inline-block"
+          >Register Now</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">YarlInsight</h3>
+            <p class="text-gray-400">
+              A comprehensive two-day summer school dedicated to software
+              engineering, innovation, and networking.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html#home"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#about"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >About</a
+                >
+              </li>
+              <!-- <li>
+                <a
+                  href="all-speakers.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Speakers</a
+                >
+              </li> -->
+              <li>
+                <a
+                  href="committee.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Committee</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#schedule"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Schedule</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#faq"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="gallery.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Gallery</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                <span>University of Jaffna, Sri Lanka</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-envelope mt-1 mr-3"></i>
+                <span>ieeesb@univ.jfn.ac.lk</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                <span>+94 71 087 0119</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a
+                href="https://www.facebook.com/IEEESBUoJ/"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/@ieeestudentbranch-universi6371"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition-all"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a
+                href="https://lk.linkedin.com/company/ieeesbuoj"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary-dark transition-all"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; <span id="current-year"></span> YarlInsight. All rights
+            reserved. Organized by IEEE Student Branch of the University of
+            Jaffna.
+          </p>
+          <p class="mt-2">
+            Designed by Dinusha Kasun
+            <a
+              href="https://www.linkedin.com/in/dinusha-kasun-heenatiyangala/"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://github.com/dkasun2001"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year for copyright
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+      // Mobile menu functionality
+      const menuBtn = document.querySelector(
+        ".md\\:hidden.focus\\:outline-none"
+      );
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenuBtn = document.getElementById("close-mobile-menu");
+
+      // Toggle mobile menu when hamburger icon is clicked
+      menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        document.body.classList.add("overflow-hidden");
+      });
+
+      // Close mobile menu when X button is clicked
+      closeMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+        document.body.classList.remove("overflow-hidden");
+      });
+
+      // Close mobile menu when a link is clicked
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("opacity-0", "pointer-events-none");
+          document.body.classList.remove("overflow-hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register for YarlInsight - Software Engineering Summer School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Add SweetAlert2 CDN below -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      .hero-gradient {
+        background: linear-gradient(
+          120deg,
+          #184d93 0%,
+          #000000 100%,
+          #f2a01f 50%
+        );
+      }
+      /* Custom blue replacements */
+      .text-primary {
+        color: #184d93 !important;
+      }
+      .bg-primary {
+        background-color: #184d93 !important;
+      }
+      .border-primary {
+        border-color: #184d93 !important;
+      }
+      .hover\:bg-primary:hover {
+        background-color: #184d93 !important;
+      }
+      .hover\:text-primary:hover {
+        color: #184d93 !important;
+      }
+      .focus\:ring-primary:focus {
+        box-shadow: 0 0 0 2px #184d93 !important;
+        border-color: #184d93 !important;
+      }
+      .bg-primary-light {
+        background-color: #e3eaf4 !important;
+      }
+      .text-primary-dark {
+        color: #143b6b !important;
+      }
+      .hover\:bg-primary-dark:hover {
+        background-color: #143b6b !important;
+      }
+      .hover\:text-primary-dark:hover {
+        color: #143b6b !important;
+      }
+    </style>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="YarlInsight is a comprehensive two-day summer school dedicated to software engineering, innovation, and networking."
+    />
+    <meta
+      name="keywords"
+      content="YarlInsight, IEEE, University of Jaffna, Software Engineering, Cloud Computing, Summer School, IEEE Student Branch, IEEE Young Professionals"
+    />
+    <meta name="author" content="IEEE Student Branch, University of Jaffna" />
+    <meta property="og:title" content="YarlInsight" />
+    <meta
+      property="og:description"
+      content="YarlInsight is a comprehensive two-day summer school dedicated to software engineering, innovation, and networking."
+    />
+  </head>
+  <body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md w-full">
+      <div class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <a href="index.html">
+              <img
+                src="/App/images/logo png.png"
+                alt="YarlInsight Logo"
+                class="w-32 sm:w-44"
+              />
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Home</a
+            >
+            <a
+              href="index.html#about"
+              class="text-gray-600 hover:text-primary transition-all"
+              >About</a
+            >
+            <a
+              href="gallery.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Gallery</a
+            >
+            <a
+              href="committee.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Committee</a
+            >
+            <a
+              href="index.html#schedule"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Schedule</a
+            >
+            <a
+              href="index.html#faq"
+              class="text-gray-600 hover:text-primary transition-all"
+              >FAQ</a
+            >
+            <a
+              href="register.html"
+              class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-all"
+              >Register Now</a
+            >
+          </div>
+          <button class="md:hidden focus:outline-none">
+            <i class="fas fa-bars text-gray-600 text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="md:hidden fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-20 flex flex-col items-center justify-center space-y-8 text-xl font-medium text-primary transition-all duration-300 opacity-0 pointer-events-none"
+      >
+        <button
+          id="close-mobile-menu"
+          class="absolute top-6 right-6 text-gray-600 text-3xl focus:outline-none"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="block text-gray-600 hover:text-primary"
+          >Home</a
+        >
+        <a
+          href="index.html#about"
+          class="block text-gray-600 hover:text-primary"
+          >About</a
+        >
+        <a href="gallery.html" class="block text-gray-600 hover:text-primary"
+          >Gallery</a
+        >
+        <a href="committee.html" class="block text-gray-600 hover:text-primary"
+          >Committee</a
+        >
+        <a
+          href="index.html#schedule"
+          class="block text-gray-600 hover:text-primary"
+          >Schedule</a
+        >
+        <a href="index.html#faq" class="block text-gray-600 hover:text-primary"
+          >FAQ</a
+        >
+        <a
+          href="register.html"
+          class="block bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-dark transition-all"
+          >Register Now</a
+        >
+      </div>
+    </nav>
+
+    <!-- Registration Header -->
+    <section class="hero-gradient py-20 text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          Register for YarlInsight
+        </h1>
+        <p class="text-xl max-w-3xl mx-auto">
+          Secure your spot at the premier software engineering summer school
+          event in Sri Lanka and take your skills to the next level.
+        </p>
+      </div>
+    </section>
+
+    <!-- Registration Process Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Registration Process
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Complete these simple steps to join us at YarlInsight.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Step 1 -->
+          <div class="bg-gray-50 rounded-lg p-8 text-center">
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4"
+            >
+              1
+            </div>
+            <h3 class="text-xl font-bold mb-4">Fill the Form</h3>
+            <p class="text-gray-600">
+              Complete the registration form below with your details.
+            </p>
+          </div>
+          <!-- Step 2 -->
+          <div class="bg-gray-50 rounded-lg p-8 text-center">
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4"
+            >
+              2
+            </div>
+            <h3 class="text-xl font-bold mb-4">Make Payment</h3>
+            <p class="text-gray-600">
+              Transfer the registration fee to our bank account.
+            </p>
+          </div>
+          <!-- Step 3 -->
+          <div class="bg-gray-50 rounded-lg p-8 text-center">
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4"
+            >
+              3
+            </div>
+            <h3 class="text-xl font-bold mb-4">Receive Confirmation</h3>
+            <p class="text-gray-600">
+              We'll send you a confirmation email with event details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Fees Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Registration Fees
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Choose the package that suits you best.
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- IEEE Student Members Package -->
+            <div
+              class="bg-white rounded-lg shadow-lg overflow-hidden border border-primary"
+            >
+              <div class="bg-primary-light p-6 text-center">
+                <h3 class="text-2xl font-bold text-primary mb-2">
+                  IEEE Student Members
+                </h3>
+                <div class="text-4xl font-bold text-primary">LKR 1500</div>
+                <p class="text-gray-600 mt-2">
+                  Exclusive rate for IEEE Student Members.
+                </p>
+              </div>
+              <div class="p-6">
+                <ul class="space-y-3">
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Access to all sessions</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span
+                      >Delegate Pack (T-shirt, Notebook, Pen, Laptop
+                      Sticker)</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Lunch & Refreshments</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Certificate of participation</span>
+                  </li>
+                </ul>
+                <div class="mt-8 text-center">
+                  <a
+                    href="#registration-form"
+                    class="bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary-dark transition-all inline-block"
+                  >
+                    Apply Now
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Other Students Package -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="bg-gray-100 p-6 text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">
+                  Other Students
+                </h3>
+                <div class="text-4xl font-bold text-gray-800">LKR 2000</div>
+                <p class="text-gray-600 mt-2">
+                  Standard rate for students from any University
+                </p>
+              </div>
+              <div class="p-6">
+                <ul class="space-y-3">
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Access to all sessions</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span
+                      >Delegate Pack (T-shirt, Notebook, Pen, Laptop
+                      Sticker)</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Lunch & Refreshments</span>
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Certificate of participation</span>
+                  </li>
+                </ul>
+                <div class="mt-8 text-center">
+                  <a
+                    href="#registration-form"
+                    class="bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary-dark transition-all inline-block"
+                  >
+                    Apply Now
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bank Details Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Bank Account Details
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Please transfer the registration fee to the following bank account
+            and upload the payment slip when completing the registration form.
+          </p>
+        </div>
+
+        <div
+          class="max-w-3xl mx-auto bg-gray-50 rounded-lg shadow-md p-8"
+          id="payment-details"
+        >
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xl font-bold mb-6 text-primary">
+                Payment Details
+              </h3>
+              <ul class="space-y-4">
+                <li class="flex">
+                  <span class="font-semibold min-w-[150px]">Account Name:</span>
+                  <span>IEEE-SB-UoJ</span>
+                </li>
+                <li class="flex">
+                  <span class="font-semibold min-w-[150px]"
+                    >Account Number:</span
+                  >
+                  <span>86074141</span>
+                </li>
+                <li class="flex">
+                  <span class="font-semibold min-w-[150px]">Bank:</span>
+                  <span>Bank of Ceylon, Jaffna Branch</span>
+                </li>
+                <li class="flex">
+                  <span class="font-semibold min-w-[150px]">SWIFT Code:</span>
+                  <span>BCEYLKLX002</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-6 text-primary">
+                Important Notes
+              </h3>
+              <ul class="space-y-3 list-disc pl-5 text-gray-700">
+                <li>Please include your name in the payment reference.</li>
+                <li>Keep a copy of your payment receipt for your records.</li>
+                <li>
+                  Upload a clear image or PDF of your payment slip during
+                  registration.
+                </li>
+                <li>
+                  Your registration will be confirmed after payment
+                  verification.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Location Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Event Location</h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            The YarlInsight event will take place at the following location:
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold mb-4 text-primary">
+                  Venue Address
+                </h3>
+                <p class="text-gray-700 mb-6">
+                  Auditorium,<br />
+                  Department of Computer Science,<br />
+                  Faculty of Science,<br />
+                  University of Jaffna,<br />
+                  Jaffna.
+                </p>
+                <h4 class="font-semibold text-gray-800 mb-2">Getting There</h4>
+                <p class="text-gray-700 mb-4">
+                  The venue is easily accessible by public transport and is
+                  located within the University of Jaffna main campus.
+                </p>
+                <a
+                  href="https://maps.app.goo.gl/6XJ5rBFJ4ALZmj869"
+                  target="_blank"
+                  class="flex items-center text-primary hover:text-primary-dark transition-all"
+                >
+                  <i class="fas fa-directions mr-2"></i>
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+            <div>
+              <!-- Google Maps Embed -->
+              <div class="rounded-lg overflow-hidden shadow-md h-96">
+                <iframe
+                  src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=University%20of%20Jaffna+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                  width="100%"
+                  height="100%"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="registration-form" class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Registration Form
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Please fill in the form below to register for YarlInsight.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <form id="register-form" class="space-y-6" autocomplete="off">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  for="first-name"
+                  class="block text-gray-700 font-medium mb-2"
+                  >First Name</label
+                >
+                <input
+                  type="text"
+                  id="first-name"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  required
+                  name="first-name"
+                />
+              </div>
+              <div>
+                <label
+                  for="last-name"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Last Name</label
+                >
+                <input
+                  type="text"
+                  id="last-name"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  required
+                  name="last-name"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-gray-700 font-medium mb-2"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-gray-700 font-medium mb-2"
+                >Phone Number</label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="institution"
+                class="block text-gray-700 font-medium mb-2"
+                >Institution/Company</label
+              >
+              <input
+                type="text"
+                id="institution"
+                name="institution"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <!-- Participant Type -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2"
+                >Participant Type</label
+              >
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="participant-type"
+                    value="ieee-student"
+                    class="mr-2"
+                  />
+                  <span>IEEE Student Member (LKR 1,500)</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="participant-type"
+                    value="student"
+                    class="mr-2"
+                    checked
+                  />
+                  <span>Student (LKR 2,000)</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="participant-type"
+                    value="professional"
+                    class="mr-2"
+                  />
+                  <span>Professional (LKR 5,000)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- IEEE Membership -->
+            <div id="ieee-member-section" class="hidden">
+              <label
+                for="ieee-member-id"
+                class="block text-gray-700 font-medium mb-2"
+                >IEEE Membership Number</label
+              >
+              <input
+                type="text"
+                id="ieee-member-id"
+                name="ieee-member-id"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+
+            <!-- Upload payment slip -->
+            <div>
+              <label
+                for="paymentSlip"
+                class="block text-gray-700 font-medium mb-2"
+                >Upload Payment Slip</label
+              >
+              <input
+                type="file"
+                id="paymentSlip"
+                name="paymentSlip"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <p class="text-sm text-gray-500 mt-1">
+                Accepted formats: PDF, JPG, JPEG, PNG (Max size: 5MB)
+              </p>
+            </div>
+
+            <div>
+              <label for="dietary" class="block text-gray-700 font-medium mb-2"
+                >Dietary Requirements</label
+              >
+              <select
+                id="dietary"
+                name="dietary"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="none">No special requirements</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gluten-free">Gluten Free</option>
+                <option value="other">Other (please specify)</option>
+              </select>
+            </div>
+
+            <div id="other-dietary-container" class="hidden">
+              <label
+                for="other-dietary"
+                class="block text-gray-700 font-medium mb-2"
+                >Please specify</label
+              >
+              <input
+                type="text"
+                id="other-dietary"
+                name="other-dietary"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+
+            <div>
+              <label
+                for="expectations"
+                class="block text-gray-700 font-medium mb-2"
+                >What do you hope to gain from YarlInsight?</label
+              >
+              <textarea
+                id="expectations"
+                name="expectations"
+                rows="4"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center">
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                class="mr-2"
+                required
+              />
+              <label for="terms" class="text-gray-700">
+                I agree to the
+                <a href="#" class="text-primary hover:underline"
+                  >terms and conditions</a
+                >
+              </label>
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                class="w-full bg-primary text-white py-3 rounded-md font-medium hover:bg-primary-dark transition-all"
+              >
+                Complete Registration
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">YarlInsight</h3>
+            <p class="text-gray-400">
+              A comprehensive two-day summer school dedicated to software
+              engineering, innovation, and networking.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html#home"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#about"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >About</a
+                >
+              </li>
+              <!-- <li>
+                <a
+                  href="all-speakers.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Speakers</a
+                >
+              </li> -->
+              <li>
+                <a
+                  href="committee.html"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Committee</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#schedule"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >Schedule</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#faq"
+                  class="text-gray-400 hover:text-white transition-all"
+                  >FAQ</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                <span>University of Jaffna, Sri Lanka</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-envelope mt-1 mr-3"></i>
+                <span>ieeesb@univ.jfn.ac.lk</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                <span>+94 71 087 0119</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a
+                href="https://www.facebook.com/IEEESBUoJ/"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/@ieeestudentbranch-universi6371"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition-all"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a
+                href="https://lk.linkedin.com/company/ieeesbuoj"
+                class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary-dark transition-all"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; <span id="current-year"></span> YarlInsight. All rights
+            reserved. Organized by IEEE Student Branch of the University of
+            Jaffna.
+          </p>
+          <p class="mt-2">
+            Designed by Dinusha Kasun
+            <a
+              href="https://www.linkedin.com/in/dinusha-kasun-heenatiyangala/"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://github.com/dkasun2001"
+              target="_blank"
+              class="inline-block ml-2 text-primary-light hover:text-primary"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year for copyright
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+      // IEEE membership field toggle
+      document
+        .querySelectorAll('input[name="participant-type"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", function () {
+            const ieeeSection = document.getElementById("ieee-member-section");
+            if (this.value === "ieee-student") {
+              ieeeSection.classList.remove("hidden");
+            } else {
+              ieeeSection.classList.add("hidden");
+            }
+          });
+        });
+
+      // Dietary requirements toggle
+      document
+        .getElementById("dietary")
+        .addEventListener("change", function () {
+          const otherContainer = document.getElementById(
+            "other-dietary-container"
+          );
+          if (this.value === "other") {
+            otherContainer.classList.remove("hidden");
+          } else {
+            otherContainer.classList.add("hidden");
+          }
+        });
+
+      // Form submission
+      document
+        .getElementById("register-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Validate payment slip
+          function validatePaymentSlip() {
+            const fileInput = document.getElementById("paymentSlip");
+            const file = fileInput.files[0];
+
+            if (!file) {
+              Swal.fire("Error", "Please upload your payment slip", "error");
+              return false;
+            }
+
+            // Check file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+              Swal.fire("Error", "File size must be less than 5MB", "error");
+              fileInput.value = "";
+              return false;
+            }
+
+            // Check file type
+            const validTypes = [
+              "application/pdf",
+              "image/jpeg",
+              "image/jpg",
+              "image/png",
+            ];
+            if (!validTypes.includes(file.type)) {
+              Swal.fire(
+                "Error",
+                "Invalid file type. Please upload PDF, JPG, JPEG or PNG",
+                "error"
+              );
+              fileInput.value = "";
+              return false;
+            }
+
+            return true;
+          }
+
+          if (!validatePaymentSlip()) {
+            return;
+          }
+
+          // Show loading indicator
+          Swal.fire({
+            title: "Submitting...",
+            text: "Please wait",
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            },
+          });
+
+          // Here you would normally send the form data to your server
+          // For demo purposes, we'll just show a success message after a delay
+          setTimeout(() => {
+            Swal.fire(
+              "Success!",
+              "Your registration has been submitted. We'll email you a confirmation shortly.",
+              "success"
+            );
+            this.reset();
+          }, 2000);
+        });
+
+      // Mobile menu functionality
+      const menuBtn = document.querySelector(
+        ".md\\:hidden.focus\\:outline-none"
+      );
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenuBtn = document.getElementById("close-mobile-menu");
+
+      // Toggle mobile menu when hamburger icon is clicked
+      menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        document.body.classList.add("overflow-hidden");
+      });
+
+      // Close mobile menu when X button is clicked
+      closeMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+        document.body.classList.remove("overflow-hidden");
+      });
+
+      // Close mobile menu when a link is clicked
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("opacity-0", "pointer-events-none");
+          document.body.classList.remove("overflow-hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
