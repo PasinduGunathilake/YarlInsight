@@ -139,6 +139,9 @@
       property="og:description"
       content="View photos from previous YarlInsight events - the premier software engineering summer school in Sri Lanka."
     />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.8/photoswipe.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.8/photoswipe-lightbox.umd.min.js"></script>
   </head>
   <body class="font-sans antialiased text-gray-800">
     <!-- Navigation -->
@@ -876,50 +879,38 @@
 
     <script>
       // Set current year for copyright
-      document.getElementById("current-year").textContent =
-        new Date().getFullYear();
-
-      // Tab functionality
-      const tabButtons = document.querySelectorAll(".tab-button");
-      const tabPanes = document.querySelectorAll(".tab-pane");
-
-      tabButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          // Remove active class from all buttons and panes
-          tabButtons.forEach((btn) => btn.classList.remove("active"));
-          tabPanes.forEach((pane) => pane.classList.add("hidden"));
-
-          // Add active class to clicked button
-          button.classList.add("active");
-
-          // Show corresponding tab pane
-          const tabId = button.getAttribute("data-tab");
-          document.getElementById(tabId).classList.remove("hidden");
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+    
+      // Wait for everything to load
+      document.addEventListener("DOMContentLoaded", function() {
+        // Tab functionality
+        const tabButtons = document.querySelectorAll(".tab-button");
+        const tabPanes = document.querySelectorAll(".tab-pane");
+    
+        tabButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            tabButtons.forEach((btn) => btn.classList.remove("active"));
+            tabPanes.forEach((pane) => pane.classList.add("hidden"));
+            button.classList.add("active");
+            const tabId = button.getAttribute("data-tab");
+            document.getElementById(tabId).classList.remove("hidden");
+          });
         });
-      });
-
-      // Initialize PhotoSwipe for each gallery
-      const lightbox2024 = new PhotoSwipeLightbox({
-        gallery: "#gallery-2024",
-        children: "a",
-        pswpModule: PhotoSwipe,
-      });
-      lightbox2024.init();
-
-      const lightbox2025 = new PhotoSwipeLightbox({
-        gallery: "#gallery-2025",
-        children: "a",
-        pswpModule: PhotoSwipe,
-      });
-      lightbox2025.init();
-
-      const lightbox2026 = new PhotoSwipeLightbox({
-        gallery: "#gallery-2026",
-        children: "a",
-        pswpModule: PhotoSwipe,
-      });
-      lightbox2026.init();
-
+    
+        // Initialize PhotoSwipe only if available
+        if (typeof PhotoSwipeLightbox !== 'undefined' && typeof PhotoSwipe !== 'undefined') {
+          const galleries = ['#gallery-2024', '#gallery-2025', '#gallery-2026'];
+          galleries.forEach(gallery => {
+            if (document.querySelector(gallery)) {
+              new PhotoSwipeLightbox({
+                gallery: gallery,
+                children: 'a',
+                pswpModule: PhotoSwipe
+              }).init();
+            }
+          });
+        }
+    
       // Mobile menu functionality
       const menuBtn = document.querySelector(
         ".md\\:hidden.focus\\:outline-none"
@@ -947,29 +938,21 @@
         });
       });
 
-      // Intersection Observer for lazy loading images
-      document.addEventListener("DOMContentLoaded", function () {
-        const lazyImages = document.querySelectorAll(".gallery-item img");
-
+        // Lazy loading images
+        const lazyImages = document.querySelectorAll(".gallery-item img[data-src]");
         if ("IntersectionObserver" in window) {
-          const imageObserver = new IntersectionObserver(
-            (entries, observer) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  const image = entry.target;
-                  image.src = image.getAttribute("data-src") || image.src;
-                  imageObserver.unobserve(image);
-                }
-              });
-            }
-          );
-
-          lazyImages.forEach((img) => imageObserver.observe(img));
-        } else {
-          // Fallback for browsers without Intersection Observer support
-          lazyImages.forEach((img) => {
-            img.src = img.getAttribute("data-src") || img.src;
+          const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                imageObserver.unobserve(img);
+              }
+            });
           });
+          lazyImages.forEach(img => imageObserver.observe(img));
+        } else {
+          lazyImages.forEach(img => img.src = img.dataset.src);
         }
       });
     </script>
