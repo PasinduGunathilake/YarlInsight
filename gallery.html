@@ -172,6 +172,12 @@
               class="text-gray-600 hover:text-primary transition-all"
               >About</a
             >
+
+            <a
+              href="all-speakers.html"
+              class="text-gray-600 hover:text-primary transition-all"
+              >Speakers</a
+            >
             <a href="gallery.html" class="text-primary font-medium">Gallery</a>
             <a
               href="committee.html"
@@ -217,6 +223,9 @@
           href="index.html#about"
           class="block text-gray-600 hover:text-primary"
           >About</a
+        >
+        <a href="all-speakers.html" class="block text-gray-600 hover:text-primary"
+          >Speakers</a
         >
         <a href="gallery.html" class="block text-gray-600 hover:text-primary"
           >Gallery</a
@@ -880,14 +889,15 @@
 
     <script>
       // Set current year for copyright
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-    
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
       // Wait for everything to load
-      document.addEventListener("DOMContentLoaded", function() {
+      document.addEventListener("DOMContentLoaded", function () {
         // Tab functionality
         const tabButtons = document.querySelectorAll(".tab-button");
         const tabPanes = document.querySelectorAll(".tab-pane");
-    
+
         tabButtons.forEach((button) => {
           button.addEventListener("click", () => {
             tabButtons.forEach((btn) => btn.classList.remove("active"));
@@ -897,53 +907,58 @@
             document.getElementById(tabId).classList.remove("hidden");
           });
         });
-    
+
         // Initialize PhotoSwipe only if available
-        if (typeof PhotoSwipeLightbox !== 'undefined' && typeof PhotoSwipe !== 'undefined') {
-          const galleries = ['#gallery-2024', '#gallery-2025', '#gallery-2026'];
-          galleries.forEach(gallery => {
+        if (
+          typeof PhotoSwipeLightbox !== "undefined" &&
+          typeof PhotoSwipe !== "undefined"
+        ) {
+          const galleries = ["#gallery-2024", "#gallery-2025", "#gallery-2026"];
+          galleries.forEach((gallery) => {
             if (document.querySelector(gallery)) {
               new PhotoSwipeLightbox({
                 gallery: gallery,
-                children: 'a',
-                pswpModule: PhotoSwipe
+                children: "a",
+                pswpModule: PhotoSwipe,
               }).init();
             }
           });
         }
-    
-      // Mobile menu functionality
-      const menuBtn = document.querySelector(
-        ".md\\:hidden.focus\\:outline-none"
-      );
-      const mobileMenu = document.getElementById("mobile-menu");
-      const closeMenuBtn = document.getElementById("close-mobile-menu");
 
-      // Toggle mobile menu when hamburger icon is clicked
-      menuBtn.addEventListener("click", function () {
-        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
-        document.body.classList.add("overflow-hidden");
-      });
+        // Mobile menu functionality
+        const menuBtn = document.querySelector(
+          ".md\\:hidden.focus\\:outline-none"
+        );
+        const mobileMenu = document.getElementById("mobile-menu");
+        const closeMenuBtn = document.getElementById("close-mobile-menu");
 
-      // Close mobile menu when X button is clicked
-      closeMenuBtn.addEventListener("click", function () {
-        mobileMenu.classList.add("opacity-0", "pointer-events-none");
-        document.body.classList.remove("overflow-hidden");
-      });
+        // Toggle mobile menu when hamburger icon is clicked
+        menuBtn.addEventListener("click", function () {
+          mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+          document.body.classList.add("overflow-hidden");
+        });
 
-      // Close mobile menu when a link is clicked
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", function () {
+        // Close mobile menu when X button is clicked
+        closeMenuBtn.addEventListener("click", function () {
           mobileMenu.classList.add("opacity-0", "pointer-events-none");
           document.body.classList.remove("overflow-hidden");
         });
-      });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("opacity-0", "pointer-events-none");
+            document.body.classList.remove("overflow-hidden");
+          });
+        });
 
         // Lazy loading images
-        const lazyImages = document.querySelectorAll(".gallery-item img[data-src]");
+        const lazyImages = document.querySelectorAll(
+          ".gallery-item img[data-src]"
+        );
         if ("IntersectionObserver" in window) {
           const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 const img = entry.target;
                 img.src = img.dataset.src;
@@ -951,9 +966,9 @@
               }
             });
           });
-          lazyImages.forEach(img => imageObserver.observe(img));
+          lazyImages.forEach((img) => imageObserver.observe(img));
         } else {
-          lazyImages.forEach(img => img.src = img.dataset.src);
+          lazyImages.forEach((img) => (img.src = img.dataset.src));
         }
       });
     </script>
